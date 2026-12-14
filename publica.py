@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Publica «El temps» a la web app del mòbil (GitHub Pages).
 
-La tasca programada «Temps» actualitza les dades de la pàgina, la publica a l'artefacte de Claude
-i després la copia aquí amb aquest script. S'executa des de l'arrel del repositori.
+La tasca programada «Temps» actualitza les dades de la pàgina i la publica a l'artefacte de Claude;
+després se'n fa una còpia aquí amb aquest script, que escriu sempre a la carpeta on és ell.
 
   python3 publica.py PAGINA.html
       Escriu index.html a partir de la pàgina publicada a l'artefacte: el document que comença pel
