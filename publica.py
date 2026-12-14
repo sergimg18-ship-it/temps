@@ -155,6 +155,11 @@ PEU = MARCA_PEU + """
     try { sessionStorage.setItem(CLAU, JSON.stringify({ v: nova, t: Date.now() })); } catch (e) {}
     location.reload();
   }
+  /* només compta una versió més nova que la que es mostra: els servidors de GitHub poden donar uns minuts una còpia vella de versio.json */
+  function mesNova(p) {
+    var a = Date.parse(p), b = Date.parse(PUBLICAT);
+    return isNaN(a) || isNaN(b) || a > b;
+  }
   function comprova(aMa) {
     var ara = Date.now();
     if (!aMa && ara - darrera < 120000) return Promise.resolve(false);
@@ -162,7 +167,7 @@ PEU = MARCA_PEU + """
     return fetch("versio.json?t=" + ara, { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (v) {
-        if (v && v.versio && v.versio !== VERSIO) { recarrega(v.versio, aMa); return true; }
+        if (v && v.versio && v.versio !== VERSIO && mesNova(v.publicat)) { recarrega(v.versio, aMa); return true; }
         if (aMa) { var q = quan(); avisa("Ja tens l'última previsió" + (q ? " (publicada " + q + ")" : "") + ". Es renova cap a les 7 i cap a les 17."); }
         return false;
       })
